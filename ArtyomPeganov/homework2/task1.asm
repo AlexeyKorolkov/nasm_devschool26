@@ -19,7 +19,7 @@ _start:
     mov rax, 60
     syscall
 
-.success                            ; сюда прыгаем если Успешный успех
+.success:                           ; сюда прыгаем если Успешный успех
     mov rax, 60
     mov rdi, 0                      ; возвращаем Успех успешный
     syscall
