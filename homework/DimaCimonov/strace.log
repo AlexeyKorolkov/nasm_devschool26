@@ -1,0 +1,3 @@
+execve("./nothin", ["./nothin"], 0x7ffde02fe840 /* 37 vars */) = 0
+exit(0)                                 = ?
++++ exited with 0 +++
