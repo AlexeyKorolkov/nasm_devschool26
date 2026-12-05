@@ -1,2 +1,12 @@
+# Бинарные файлы
 nothing
+task1
+task2
 *.o
+
+# Файлы, создаваемые программами
+output.txt
+
+# Артефакты отладки (не пушить)
+*.log
+!homework1/nothing.log
