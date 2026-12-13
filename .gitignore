@@ -1,2 +1,11 @@
 *.out
 *.o
+*.lst
+
+task1
+task2
+nothing
+
+hello.txt
+
+strace.log
