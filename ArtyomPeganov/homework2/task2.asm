@@ -10,21 +10,21 @@ section .data
 section .text
 _start:
     mov rax, 2                      ; 1 - номер системного вызова open
-    mov rdi, filename
-    mov rsi, 01101o
-    mov rdx, 0644o
+    mov rdi, filename               ; название файла
+    mov rsi, 01101o                 ; выставим флаги O_WRONLY | O_CREAT | O_TRUNC
+    mov rdx, 0644o                  ; права доступа
     syscall
 
     mov r8, rax                     ; сохраним дискриптор файлика
 
-    mov r9, rax
-    cmp r9, 0
-    jl .error
+    mov r9, rax                     ; запишем выданный номер ошибки
+    cmp r9, 0                       ; проверяем ошибка ли
+    jl .error                       ; если да переходим в секцию и пропускаем запись далее
 
     mov rax, 1                      ; 1 - номер системного вызова write
     mov rdi, r8                     ; дескриптор файла
-    mov rsi, message
-    mov rdx, length
+    mov rsi, message                ; указатель на сообщение
+    mov rdx, length                 ; длина сообщения
     syscall
 
     mov r9, rax                     ; сохраним сколько смогли записать
@@ -34,19 +34,19 @@ _start:
     syscall
 
     cmp r9, length                  ; сравниваем длины
-    jne .error                       ; если не все записано - не успешный успех
+    jne .error                      ; если не все записано - не успешный успех переходим в ошибку
 
-    mov rax, 60
+    mov rax, 60                     ; код вызова exit
     mov rdi, 0                      ; возвращаем Успех успешный
     syscall
 
 .error:
     mov rax, 1                      ; 1 - номер системного вызова write
     mov rdi, 2                      ; 2 - дескриптор файла stderr
-    mov rsi, errormessage
-    mov rdx, errlength
+    mov rsi, errormessage           ; указатель на сообщение об ошибке
+    mov rdx, errlength              ; длина сообщения
     syscall
 
-    mov rax, 1
-    mov rdi, r9
+    mov rax, 60                     ; код вызова exit
+    mov rdi, r9                     ; выходим с кодом ошибки
     syscall
