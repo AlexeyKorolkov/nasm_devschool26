@@ -1,0 +1,6 @@
+     1                                  global _start
+     2                                  section .text
+     3                                  _start:
+     4 00000000 B83C000000                  mov eax, 60     ; Linux x86-64: номер системного вызова exit
+     5 00000005 31FF                        xor edi, edi    ; Код завершения 0
+     6 00000007 0F05                        syscall
