@@ -1,0 +1,18 @@
+# Бинарные файлы
+nothing
+task1
+task2
+task3
+task4
+*.o
+
+# Файлы, создаваемые программами
+output.txt
+
+# Артефакты отладки (не пушить)
+*.log
+!homework1/nothing.log
+
+# Артефакты сборки NASM/LD
+*.lst
+*.map
